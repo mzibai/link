@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>连接整理</title>
+<style>
+  :root {
+    --bg: #f5f6f8;
+    --card: #ffffff;
+    --text: #1a1a1a;
+    --sub: #8a8a8e;
+    --line: #ececec;
+    --accent: #07c160;
+    --shadow: 0 2px 12px rgba(0,0,0,.06);
+    --btn: #ffffff;
+    --btn-border: #dcdcdc;
+  }
+  [data-theme="dark"] {
+    --bg: #111214;
+    --card: #1c1d20;
+    --text: #e8e8ea;
+    --sub: #9a9aa0;
+    --line: #2a2b2f;
+    --accent: #3ddc84;
+    --shadow: 0 2px 12px rgba(0,0,0,.4);
+    --btn: #2a2b2f;
+    --btn-border: #3a3b40;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    transition: background .3s, color .3s;
+    min-height: 100vh;
+    padding: 24px 16px 48px;
+  }
+  .wrap { max-width: 640px; margin: 0 auto; }
+  header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 18px;
+  }
+  h1 { font-size: 22px; margin: 0; letter-spacing: .5px; }
+  #toggle {
+    width: 42px; height: 42px; border-radius: 50%;
+    border: 1px solid var(--btn-border);
+    background: var(--btn);
+    color: var(--text);
+    font-size: 19px; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: all .25s;
+    flex-shrink: 0;
+  }
+  #toggle:active { transform: scale(.92); }
+  ul { list-style: none; padding: 0; margin: 0; }
+  li {
+    background: var(--card);
+    box-shadow: var(--shadow);
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin-bottom: 12px;
+    transition: background .3s;
+  }
+  a.name {
+    display: block;
+    color: var(--accent);
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+  a.name:hover { text-decoration: underline; }
+  .url {
+    font-size: 12px;
+    color: var(--sub);
+    word-break: break-all;
+    line-height: 1.5;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>连接整理</h1>
+    <button id="toggle" aria-label="切换深浅色">🌙</button>
+  </header>
+  <ul>
+    <li>
+      <a class="name" href="https://www.kdocs.cn/l/cnDApkCPK2uu" target="_blank" rel="noopener">光遇挂文档</a>
+      <div class="url">https://www.kdocs.cn/l/cnDApkCPK2uu</div>
+    </li>
+    <li>
+      <a class="name" href="https://pan.baidu.com/s/1yli832oRzvHszjALeDOHw?pwd=1688#/home/%2F/%2F%E6%89%93%E5%BC%80%E6%96%B0%E4%BB%B6%E5%A4%B9%E8%AF%B7%E9%80%89%E6%8B%A9%E8%87%AA%E5%B7%B1%E5%96%9C%E6%AC%A2%E7%9A%84%E8%BE%85%E5%8A%A9" target="_blank" rel="noopener">光遇挂百度网盘</a>
+      <div class="url">提取码：1688　pan.baidu.com/s/1yli832oRzvHszjALeDOHw</div>
+    </li>
+    <li>
+      <a class="name" href="http://154.12.62.46/" target="_blank" rel="noopener">知乎文章搜索</a>
+      <div class="url">http://154.12.62.46/</div>
+    </li>
+    <li>
+      <a class="name" href="https://vlink.cc/hehehanhua" target="_blank" rel="noopener">呵呵汉化</a>
+      <div class="url">https://vlink.cc/hehehanhua</div>
+    </li>
+    <li>
+      <a class="name" href="https://www.libvio.app/" target="_blank" rel="noopener">libvio观看美剧网站</a>
+      <div class="url">https://www.libvio.app/</div>
+    </li>
+    <li>
+      <a class="name" href="https://github.com/" target="_blank" rel="noopener">github</a>
+      <div class="url">https://github.com/</div>
+    </li>
+    <li>
+      <a class="name" href="https://vlink.cc/hehescans" target="_blank" rel="noopener">呵呵汉化密码</a>
+      <div class="url">https://vlink.cc/hehescans</div>
+    </li>
+    <li>
+      <a class="name" href="https://47.239.8.1/#/dashboard" target="_blank" rel="noopener">5.3 600G每月流量</a>
+      <div class="url">https://47.239.8.1/#/dashboard</div>
+    </li>
+  </ul>
+</div>
+<script>
+  const btn = document.getElementById('toggle');
+  const apply = t => {
+    document.documentElement.setAttribute('data-theme', t);
+    btn.textContent = t === 'dark' ? '☀️' : '🌙';
+  };
+  const saved = localStorage.getItem('theme')
+    || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  apply(saved);
+  btn.onclick = () => {
+    const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    localStorage.setItem('theme', next);
+    apply(next);
+  };
+</script>
+</body>
+</html>
